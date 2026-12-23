@@ -2,6 +2,11 @@
 
 System images for **V\OS Stateless**, the read-only, A/B-slot build of [V\OS](https://v-os.dev).
 
+> **UNOFFICIAL.** Stateless V\OS is my own experiment with A/B partitioning, a read-only system and a different kernel and
+> scheduler, built on [V\OS](https://v-os.dev) ([source](https://github.com/VitruvianOS/Vitruvian)). It is not made, supported or
+> endorsed by the V\OS project. The desktop, the Welcome page and the artwork are V\OS's; what is new here is the stateless
+> layout, the kernel and the tools around them. Report problems with it in this repository's issues, not to the V\OS project.
+
 An installed system upgrades itself from here:
 
 ```

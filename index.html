@@ -41,6 +41,8 @@ td:first-child { min-width:9em; }
 .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px; }
 .grid .card { margin:0; }
 .tag { font-size:.75rem; padding:1px 7px; border-radius:99px; border:1px solid var(--line); color:var(--muted); vertical-align:middle; }
+.unofficial { border:2px solid #b4540a; border-radius:10px; padding:12px 18px; margin:16px 0 8px; }
+.unofficial b.badge { display:inline-block; background:#b4540a; color:#fff; padding:1px 9px; border-radius:6px; letter-spacing:.06em; font-size:.85rem; margin-right:8px; }
 footer { margin-top:56px; color:var(--muted); font-size:.9rem; }
 @media (max-width: 800px) { .wrap { grid-template-columns:minmax(0,1fr); padding:20px 14px 56px; } nav { position:static; columns:2; } header img { width:48px; } h1 { font-size:1.6rem; } }
 .rel { margin:14px 0; }
@@ -86,10 +88,18 @@ footer { margin-top:56px; color:var(--muted); font-size:.9rem; }
 <main>
 <header>
   <div>
-    <h1><span class="lv">V</span><span class="lb">\</span><span class="lo">OS</span> Stateless</h1>
+    <h1><span class="lv">V</span><span class="lb">\</span><span class="lo">OS</span> Stateless <small style="font-size:.45em;color:var(--warn);letter-spacing:.06em">UNOFFICIAL</small></h1>
     <p class="lead">The newest V\OS Stateless release, what changed in it, and the help that ships with the system. V\OS Stateless is built around the regular V\OS from the <a href="https://v-os.dev">V\OS project</a>.</p>
   </div>
 </header>
+
+<div class="unofficial">
+  <p><b class="badge">UNOFFICIAL</b><b>Stateless V\OS is not the official V\OS.</b> It is my experiment with A/B partitioning, a read-only system and a
+  different kernel and scheduler, built on <a href="https://v-os.dev">V\OS</a> (<a href="https://github.com/VitruvianOS/Vitruvian">source</a>).
+  It is not made, supported or endorsed by the V\OS project, and problems with it should be reported here, not there.</p>
+  <p>Credits: the desktop, the Welcome page, its logo and the artwork are V\OS's. What is new here is the stateless layout (read-only root, A/B slots,
+  a data partition, signed live updates), the kernel and the tools around them.</p>
+</div>
 
 <section id="release">
 <h2>Latest release</h2>
@@ -114,8 +124,8 @@ footer { margin-top:56px; color:var(--muted); font-size:.9rem; }
 <ol>
 <li><strong>Check your processor.</strong> It must be x86-64-v3 (Haswell or newer, any Ryzen). See <a href="#cpu">CPU requirements</a>. In a virtual machine, use the host CPU model and UEFI firmware.</li>
 <li><strong>Download the installer.</strong> Open the <a href="https://github.com/ablyssx74/vos-releases/releases/latest">latest release</a> and take the file ending in <code>.iso</code> from its Assets. The release notes list its sha256.</li>
-<li><strong>Check it.</strong> <code>sha256sum vos-uefi*.iso</code> must print the same value.</li>
-<li><strong>Write it to a USB stick</strong> (this erases the stick): <code>sudo dd if=vos-uefi*.iso of=/dev/sdX bs=4M status=progress conv=fsync</code>, with <code>/dev/sdX</code> the stick and not a disk you want to keep. Or attach the file as the CD of a virtual machine.</li>
+<li><strong>Check it.</strong> <code>sha256sum vos-*.iso</code> must print the same value.</li>
+<li><strong>Write it to a USB stick</strong> (this erases the stick): <code>sudo dd if=vos-*.iso of=/dev/sdX bs=4M status=progress conv=fsync</code>, with <code>/dev/sdX</code> the stick and not a disk you want to keep. Or attach the file as the CD of a virtual machine.</li>
 <li><strong>Boot it in UEFI mode</strong> and open the installer. Choose the target disk, tick the apps you want (NVIDIA is optional and downloads about 550 MB the first time; installing it later from the Package Manager works too and has been tested on real hardware), and start.</li>
 <li><strong>First start.</strong> After the first login a <em>Setting up V\OS</em> window shows the apps and the driver being installed. The computer may be busy for a few minutes; you can hide the window and keep working.</li>
 <li><strong>Later updates</strong> need no new ISO: <code>sudo upgrade-system</code>, as described in <a href="#upgrade">Upgrades and rollback</a>.</li>
