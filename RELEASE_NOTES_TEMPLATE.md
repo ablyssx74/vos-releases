@@ -1,4 +1,4 @@
-<!-- Copy this into the body of a release. Two to five plain sentences; the landing page shows the first 1500 characters.
+<!-- Copy this into the body of a release. Two to five plain sentences; the landing page shows the first 2500 characters.
      Say what a user would notice, not how it was done. No paths, hostnames or private names. -->
 
 **Fixed**

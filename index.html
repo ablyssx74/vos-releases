@@ -60,6 +60,7 @@ footer { margin-top:56px; color:var(--muted); font-size:.9rem; }
   <b>Releases</b>
   <a href="#release">Latest release</a>
   <a href="#news">What's new</a>
+  <a href="#install">Install it</a>
   <b>Start</b>
   <a href="#start">Quick start</a>
   <a href="#stateless">How the system is laid out</a>
@@ -105,6 +106,21 @@ footer { margin-top:56px; color:var(--muted); font-size:.9rem; }
 <h2>What's new</h2>
 <div id="news-list"><p>Looking up the latest changes&hellip;</p></div>
 <p><a href="https://github.com/ablyssx74/vos-releases/releases">All releases</a> &middot; <a href="https://github.com/VitruvianOS/Vitruvian/issues">Report a problem</a></p>
+</section>
+
+<section id="install">
+<h2>Install it</h2>
+<div class="card warn"><p><strong>This is a test build.</strong> It is a stateless research image of V\OS, not an official V\OS release. The installer <strong>erases the whole disk</strong> you pick, so use a spare disk or a virtual machine, and keep your own data elsewhere.</p></div>
+<ol>
+<li><strong>Check your processor.</strong> It must be x86-64-v3 (Haswell or newer, any Ryzen). See <a href="#cpu">CPU requirements</a>. In a virtual machine, use the host CPU model and UEFI firmware.</li>
+<li><strong>Download the installer.</strong> Open the <a href="https://github.com/ablyssx74/vos-releases/releases/latest">latest release</a> and take the file ending in <code>.iso</code> from its Assets. The release notes list its sha256.</li>
+<li><strong>Check it.</strong> <code>sha256sum vos-uefi*.iso</code> must print the same value.</li>
+<li><strong>Write it to a USB stick</strong> (this erases the stick): <code>sudo dd if=vos-uefi*.iso of=/dev/sdX bs=4M status=progress conv=fsync</code>, with <code>/dev/sdX</code> the stick and not a disk you want to keep. Or attach the file as the CD of a virtual machine.</li>
+<li><strong>Boot it in UEFI mode</strong> and open the installer. Choose the target disk, tick the apps you want (NVIDIA is optional and downloads about 550 MB the first time; installing it later from the Package Manager works too and has been tested on real hardware), and start.</li>
+<li><strong>First start.</strong> After the first login a <em>Setting up V\OS</em> window shows the apps and the driver being installed. The computer may be busy for a few minutes; you can hide the window and keep working.</li>
+<li><strong>Later updates</strong> need no new ISO: <code>sudo upgrade-system</code>, as described in <a href="#upgrade">Upgrades and rollback</a>.</li>
+</ol>
+<p>The installer makes the layout described in <a href="#stateless">How the system is laid out</a>: two system slots (A and B), a boot partition and one data partition. Installing replaces anything on that disk.</p>
 </section>
 
 <section id="start">
@@ -443,7 +459,7 @@ grep -o -w -E 'avx2|bmi2|fma' /proc/cpuinfo | sort -u</code></pre>
         h.appendChild(el("span", "  " + day(r.published_at), "tag"));
         item.appendChild(h);
         var body = (r.body || "").trim();
-        item.appendChild(el("pre", body ? body.slice(0, 1500) + (body.length > 1500 ? "\n\u2026" : "") : "No notes for this release."));
+        item.appendChild(el("pre", body ? body.slice(0, 2500) + (body.length > 2500 ? "\n\u2026" : "") : "No notes for this release."));
         list.appendChild(item);
       });
     })
