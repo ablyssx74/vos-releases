@@ -1,4 +1,4 @@
-# V\OS Stateless releases
+# UNOFFICIAL V\OS Stateless releases
 
 System images for **V\OS Stateless**, the read-only, A/B-slot build of [V\OS](https://v-os.dev).
 
