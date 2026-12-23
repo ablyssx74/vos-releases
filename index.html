@@ -238,6 +238,20 @@ sudo upgrade-system              # download, check and install into the idle slo
 sudo upgrade-system --yes        # the same without the question
 sudo upgrade-system --rollback   # make the other slot the default</code></pre>
 <div class="card"><p><strong>The trial boot.</strong> After an upgrade the new version runs once as a trial. If it starts and the desktop stays up, it becomes the default. If not, the next boot is the old version again. Your apps and files are on the data partition and are not touched.</p></div>
+<h3 id="old-key">Upgrading from r55 or older: one step first</h3>
+<div class="card warn"><p><strong>Who needs this.</strong> A system installed from the r55 installer, or any earlier one. The signing key of the releases changed with r56, because the passphrase of the first key was lost. Such a system still trusts the first key, so <code>sudo upgrade-system --check</code> stops with <code>the manifest signature is not valid; refusing</code>. Nothing is broken: the system only needs to learn the new key, once. A system installed from the r56 installer (or a later one) has the new key and needs nothing.</p></div>
+<ol>
+<li><strong>Get the new public key</strong> (a few lines of text) and tell the updater to use it:
+<pre><code>sudo sh -c 'curl -fsSL https://raw.githubusercontent.com/ablyssx74/vos-releases/main/release.pub -o /etc/vos/release-r56.pub &amp;&amp; echo "PUBKEY=/etc/vos/release-r56.pub" &gt;&gt; /etc/vos/upgrade.conf'</code></pre>
+<p>If <code>/etc/vos/upgrade.conf</code> already has a <code>PUBKEY=</code> line, the last one wins, so this works too. <code>/etc</code> is kept across upgrades, so the step is not needed again.</p></li>
+<li><strong>Check that you got the right key.</strong> The file must be exactly this:
+<pre><code>-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEA/2C8xR7y5YKeNIogxd2SzbJZ9S83IFVBJRaUnbQVMJ4=
+-----END PUBLIC KEY-----</code></pre>
+<p>Compare it with <code>cat /etc/vos/release-r56.pub</code>. If it differs, do not go on: remove the <code>PUBKEY=</code> line you added.</p></li>
+<li><strong>Upgrade as usual:</strong> <code>sudo upgrade-system --check</code>, then <code>sudo upgrade-system --yes</code>, then reboot. The old slot stays in the boot menu as the way back.</li>
+</ol>
+<p><strong>After the upgrade.</strong> Files you copied by hand into the system before (for example a program placed in <code>/system</code> or <code>/usr</code> by hand) can hide the new version of the same file from the image. If a new fix is missing after an upgrade, look at <code>/data/system-layer/upper</code> and <code>/data/usr-layer/upper</code> for an old copy of that file. Moving it out of the way and rebooting shows the image's file. The same goes for a program from <code>vos-bundle</code> that replaces a file of the image: <code>sudo vos-bundle remove NAME</code> restores the image's file.</p>
 <p>Coming, not available yet: <code>upgrade-system --verify</code> (compare <code>/usr</code> against a published list of file hashes and repair damaged files).</p>
 </section>
 
