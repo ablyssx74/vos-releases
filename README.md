@@ -20,3 +20,7 @@ built into the system, and an image whose size or SHA-256 does not match the man
 
 The newest release and what changed in it are on the [landing page](https://ablyssx74.github.io/vos-releases/)
 (the system's Help page, with the latest release shown at the top).
+
+## Signing key
+
+Releases from r56 on are signed with the key in [`release.pub`](release.pub) (Ed25519). Systems installed from the r56 installer have it built in. A system installed earlier trusts the previous key and needs `PUBKEY=` set once to upgrade (see the r56 release notes).
