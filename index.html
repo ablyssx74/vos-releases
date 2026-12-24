@@ -51,7 +51,10 @@ footer { margin-top:56px; color:var(--muted); font-size:.9rem; }
 .rel a.btn { display:inline-block; padding:6px 14px; margin:4px 8px 4px 0; border:1px solid var(--accent); border-radius:8px; text-decoration:none; }
 .rel a.btn:hover { background:var(--accent); color:var(--bg); }
 .news .item { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 18px; margin:12px 0; }
-.news .item h3 { margin:0 0 2px; font-size:1.05rem; }
+.news summary { cursor:pointer; font-size:1.05rem; font-weight:700; }
+.news summary:hover { color:var(--accent); }
+.news summary .tag { font-weight:400; }
+.news details[open] summary { margin-bottom:6px; }
 .news pre { white-space:pre-wrap; word-break:break-word; background:none; padding:0; margin:6px 0 0; font:inherit; }
 </style>
 </head>
@@ -478,12 +481,13 @@ grep -o -w -E 'avx2|bmi2|fma' /proc/cpuinfo | sort -u</code></pre>
       var a = el("a", "Release notes and files", "btn"); a.href = latest.html_url; links.appendChild(a);
       var list = document.getElementById("news-list"); list.textContent = "";
       rel.slice(0, 5).forEach(function (r) {
-        var item = el("div", "", "item");
-        var h = el("h3"); var l = el("a", r.name || r.tag_name); l.href = r.html_url; h.appendChild(l);
-        h.appendChild(el("span", "  " + day(r.published_at), "tag"));
-        item.appendChild(h);
+        var item = el("details", "", "item");
+        var head = el("summary", r.name || r.tag_name);
+        head.appendChild(el("span", "  " + day(r.published_at), "tag"));
+        item.appendChild(head);
         var body = (r.body || "").trim();
         item.appendChild(el("pre", body ? body.slice(0, 2500) + (body.length > 2500 ? "\n\u2026" : "") : "No notes for this release."));
+        var l = el("a", "This release on GitHub"); l.href = r.html_url; item.appendChild(el("p")).appendChild(l);
         list.appendChild(item);
       });
     })
