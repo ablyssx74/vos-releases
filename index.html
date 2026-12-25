@@ -65,6 +65,7 @@ footer { margin-top:56px; color:var(--muted); font-size:.9rem; }
   <b>Releases</b>
   <a href="#release">Latest release</a>
   <a href="#news">What's new</a>
+  <a href="older.html">Older releases</a>
   <a href="#install">Install it</a>
   <b>Start</b>
   <a href="#start">Quick start</a>
@@ -118,7 +119,7 @@ footer { margin-top:56px; color:var(--muted); font-size:.9rem; }
 <section id="news" class="news">
 <h2>What's new</h2>
 <div id="news-list"><p>Looking up the latest changes&hellip;</p></div>
-<p><a href="https://github.com/ablyssx74/vos-releases/releases">All releases</a> &middot; <a href="https://github.com/VitruvianOS/Vitruvian/issues">Report a problem</a></p>
+<p><a href="older.html">Older releases and their changes</a> &middot; <a href="https://github.com/VitruvianOS/Vitruvian/issues">Report a problem</a></p>
 </section>
 
 <section id="install">
@@ -480,7 +481,7 @@ grep -o -w -E 'avx2|bmi2|fma' /proc/cpuinfo | sort -u</code></pre>
       var links = document.getElementById("rel-links"); links.textContent = "";
       var a = el("a", "Release notes and files", "btn"); a.href = latest.html_url; links.appendChild(a);
       var list = document.getElementById("news-list"); list.textContent = "";
-      rel.slice(0, 5).forEach(function (r) {
+      [latest].forEach(function (r) {
         var item = el("details", "", "item");
         var head = el("summary", r.name || r.tag_name);
         head.appendChild(el("span", "  " + day(r.published_at), "tag"));
